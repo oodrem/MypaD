@@ -1,0 +1,341 @@
+/* MypaD 마크다운 뷰어 타이포그래피 (모든 용지 색상에 자연스럽게 조화) */
+
+.md-body {
+  color: var(--paper-fg);
+  font-family: var(--font-doc);
+  font-size: var(--doc-font-size, 15px);
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+.md-body > :first-child {
+  margin-top: 0;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--paper-fg);
+  scroll-margin-top: 20px;
+}
+
+.md-body h1 {
+  font-size: 1.85em;
+  margin: 0 0 0.75em;
+  padding-bottom: 0.35em;
+  border-bottom: 1.5px solid var(--legal-rule-blue);
+}
+
+.md-body h2 {
+  font-size: 1.4em;
+  margin: 1.55em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--legal-rule-blue-soft);
+}
+
+.md-body h3 {
+  font-size: 1.16em;
+  margin: 1.3em 0 0.45em;
+}
+
+.md-body h4 {
+  font-size: 1.02em;
+  margin: 1.1em 0 0.4em;
+}
+
+.md-body p {
+  margin: 0 0 0.85em;
+}
+
+.md-body strong {
+  font-weight: 700;
+}
+
+.md-body a {
+  color: var(--paper-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper-accent) 35%, transparent);
+  transition: border-color 140ms ease;
+}
+
+.md-body a:hover {
+  border-bottom-color: var(--paper-accent);
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.55em;
+}
+
+.md-body li {
+  margin: 0.28em 0;
+}
+
+.md-body li > p {
+  margin-bottom: 0.35em;
+}
+
+.md-body .contains-task-list {
+  list-style: none;
+  padding-left: 1.65em;
+}
+
+.md-body .task-list-item {
+  position: relative;
+  display: list-item;
+}
+
+.md-body .task-list-item-checkbox {
+  position: absolute;
+  left: -1.55em;
+  top: 0.36em;
+  margin: 0;
+  accent-color: var(--paper-accent);
+  cursor: pointer;
+}
+
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  padding: 0.14em 0.42em;
+  border-radius: 4px;
+  background: var(--paper-code-bg);
+  border: 1px solid color-mix(in srgb, var(--paper-border) 65%, transparent);
+}
+
+.md-body pre {
+  margin: 0.9em 0 1.1em;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--paper-code-bg);
+  border: 1px solid var(--paper-border);
+  overflow-x: auto;
+  line-height: 1.58;
+}
+
+.md-body pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 0.88em;
+}
+
+.md-body.wrap-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.md-body.wrap-code pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+.md-body blockquote {
+  margin: 0.9em 0 1.05em;
+  padding: 0.55em 1em;
+  border-left: 3px solid var(--paper-accent);
+  background: var(--paper-subtle);
+  border-radius: 0 5px 5px 0;
+  color: var(--paper-fg-muted);
+}
+
+.md-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.md-body blockquote.callout {
+  padding: 0.75em 1.05em;
+  color: var(--paper-fg);
+}
+
+.md-body .callout-title {
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35em;
+  color: var(--paper-accent);
+}
+
+.md-body blockquote.callout-tip {
+  border-left-color: #238636;
+}
+.md-body blockquote.callout-tip .callout-title {
+  color: #1f7a32;
+}
+
+.md-body blockquote.callout-warning {
+  border-left-color: #c27803;
+}
+.md-body blockquote.callout-warning .callout-title {
+  color: #a66400;
+}
+
+.md-body blockquote.callout-caution {
+  border-left-color: #cf222e;
+}
+.md-body blockquote.callout-caution .callout-title {
+  color: #c4222e;
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0 1.2em;
+  font-size: 0.94em;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-bg);
+}
+
+.md-body th,
+.md-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--paper-border);
+  text-align: left;
+  background: var(--paper-bg);
+  overflow-wrap: anywhere;
+}
+
+.md-body th {
+  background: var(--paper-subtle);
+  font-weight: 600;
+}
+
+.md-body tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--paper-subtle) 55%, var(--paper-bg));
+}
+
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--paper-border);
+  margin: 1.6em 0;
+}
+
+.md-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  cursor: zoom-in;
+}
+
+.md-body .code-block-wrap {
+  position: relative;
+  margin: 0.9em 0 1.1em;
+}
+
+.md-body .code-block-wrap > pre {
+  margin: 0;
+}
+
+.md-body .code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--paper-border);
+  background: var(--paper-bg);
+  color: var(--paper-fg-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 140ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.md-body .code-block-wrap:hover .code-copy-btn,
+.md-body .code-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.md-body .code-copy-btn:hover {
+  color: var(--paper-fg);
+  border-color: var(--paper-accent);
+}
+
+.md-body .mermaid-box {
+  margin: 1em 0 1.2em;
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--paper-subtle);
+  border: 1px solid var(--paper-border);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.md-body .mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-body .mermaid-error {
+  color: #cf222e;
+  font-size: 12px;
+  text-align: left;
+}
+
+/* highlight.js 구문 강조 (용지 테마 변수 연동) */
+.md-body .hljs-comment,
+.md-body .hljs-quote {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.md-body .hljs-keyword,
+.md-body .hljs-selector-tag,
+.md-body .hljs-subst {
+  color: var(--hl-keyword);
+}
+
+.md-body .hljs-string,
+.md-body .hljs-doctag,
+.md-body .hljs-regexp {
+  color: var(--hl-string);
+}
+
+.md-body .hljs-number,
+.md-body .hljs-literal,
+.md-body .hljs-variable,
+.md-body .hljs-template-variable {
+  color: var(--hl-number);
+}
+
+.md-body .hljs-title,
+.md-body .hljs-section,
+.md-body .hljs-type,
+.md-body .hljs-class .hljs-title {
+  color: var(--hl-title);
+}
+
+.md-body .hljs-built_in,
+.md-body .hljs-attr,
+.md-body .hljs-attribute {
+  color: var(--hl-builtin);
+}
+
+/* 뷰어 내 검색(Ctrl+F) 매치 하이라이트 */
+.md-body mark.find-hit {
+  background: rgba(246, 198, 66, 0.45);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.md-body mark.find-hit.current {
+  background: rgba(240, 128, 36, 0.72);
+  color: #ffffff;
+}
+

@@ -1,0 +1,70 @@
+/* MypaD 전역 기본 스타일: 8px 둥근 외곽 프레임 + 부드러운 스크롤/모션 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--paper-fg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 8px 창 라운딩 (최대화 시 App.svelte에서 .maximized 클래스로 0px 전환) */
+.app-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper-bg);
+  border: 1px solid var(--window-border);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.app-shell.maximized {
+  border-radius: 0;
+  border-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 얇고 단정한 커스텀 스크롤바 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

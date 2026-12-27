@@ -1,0 +1,148 @@
+/* MypaD 리갈패드 디자인 시스템 토큰
+ * - 상단 제본 헤더: 딥 네이비 (Navy)
+ * - 본문 용지: 사용자 선택 프리셋 (화이트 / 리갈 옐로우 / 스카이 블루 / 민트 / 웜 세피아 / 나이트 슬레이트 / 커스텀)
+ * - 나란히 보기 구분선: 클래식 이중 빨간 세로선
+ */
+
+:root {
+  --font-ui: 'Pretendard', 'Pretendard Variable', 'Segoe UI Variable', 'Segoe UI', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+  --font-doc: 'Pretendard', 'Pretendard Variable', 'Segoe UI Variable', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'D2Coding', Consolas, monospace;
+
+  /* ── 리갈패드 상단 남색 제본 헤더 ── */
+  --header-bg: #1b2a4a;
+  --header-bg-unfocused: #283652;
+  --header-bg-hover: rgba(255, 255, 255, 0.11);
+  --header-bg-active: rgba(255, 255, 255, 0.19);
+  --header-border: rgba(255, 255, 255, 0.12);
+  --header-stitch: #2f4573;
+  --header-fg: #f1f5fb;
+  --header-fg-muted: #9eb0cf;
+  --header-tab-idle: rgba(255, 255, 255, 0.06);
+  --header-tab-hover: rgba(255, 255, 255, 0.12);
+  --header-close-hover: #d84343;
+  --window-border: rgba(27, 42, 74, 0.28);
+
+  /* ── 기본 용지 토큰 (Pure White) ── */
+  --paper-bg: #ffffff;
+  --paper-subtle: #f5f7fa;
+  --paper-hover: #eaeef3;
+  --paper-fg: #1f2328;
+  --paper-fg-muted: #5c6672;
+  --paper-border: #d5dce4;
+  --paper-accent: #1b4d8f;
+  --paper-code-bg: #f3f5f8;
+  --paper-shadow: rgba(27, 42, 74, 0.08);
+  --margin-line: rgba(214, 69, 69, 0.56);
+  --margin-line-active: rgba(214, 58, 58, 0.92);
+  /* 리갈패드 시그니처 파란 줄 선 (배경색과 무관하게 헤딩 하단선으로 유지) */
+  --legal-rule-blue: #5a9bd5;
+  --legal-rule-blue-soft: rgba(90, 155, 213, 0.52);
+  /* 구문 강조 공통 토큰 (CodeMirror + highlight.js) */
+  --hl-heading: #1b2a4a;
+  --hl-keyword: #c62839;
+  --hl-string: #0f4c81;
+  --hl-number: #0c5aa6;
+  --hl-comment: #6e7781;
+  --hl-title: #6f42c1;
+  --hl-builtin: #186448;
+  --scrollbar-thumb: rgba(27, 42, 74, 0.18);
+  --scrollbar-thumb-hover: rgba(27, 42, 74, 0.34);
+  --radius-window: 8px;
+  --radius-tab: 6px;
+  --radius-control: 5px;
+}
+
+/* ── Legal Yellow (클래식 리갈패드 노랑) ── */
+[data-paper='yellow'] {
+  --paper-bg: #fdf6d8;
+  --paper-subtle: #f5ecc6;
+  --paper-hover: #ede1b2;
+  --paper-fg: #2b2618;
+  --paper-fg-muted: #6c6348;
+  --paper-border: #dfd3a6;
+  --paper-accent: #1e4b85;
+  --paper-code-bg: #f4eac0;
+  --paper-shadow: rgba(94, 78, 28, 0.09);
+  --margin-line: rgba(206, 66, 66, 0.64);
+  --margin-line-active: rgba(206, 52, 52, 0.95);
+  --scrollbar-thumb: rgba(94, 78, 28, 0.2);
+  --scrollbar-thumb-hover: rgba(94, 78, 28, 0.36);
+}
+
+/* ── Sky Blue (스카이 블루 패드) ── */
+[data-paper='sky'] {
+  --paper-bg: #edf6fc;
+  --paper-subtle: #dfeef8;
+  --paper-hover: #d1e6f4;
+  --paper-fg: #18293a;
+  --paper-fg-muted: #4f677d;
+  --paper-border: #c2d9ea;
+  --paper-accent: #125699;
+  --paper-code-bg: #e1eff9;
+  --paper-shadow: rgba(24, 58, 92, 0.08);
+  --margin-line: rgba(210, 72, 78, 0.56);
+  --margin-line-active: rgba(210, 56, 64, 0.92);
+  --scrollbar-thumb: rgba(24, 58, 92, 0.19);
+  --scrollbar-thumb-hover: rgba(24, 58, 92, 0.35);
+}
+
+/* ── Soft Mint (소프트 민트 패드) ── */
+[data-paper='mint'] {
+  --paper-bg: #eff9f3;
+  --paper-subtle: #e1f2e8;
+  --paper-hover: #d3ebdd;
+  --paper-fg: #1b2e24;
+  --paper-fg-muted: #4f6c5c;
+  --paper-border: #c2dfce;
+  --paper-accent: #186448;
+  --paper-code-bg: #e2f3e9;
+  --paper-shadow: rgba(24, 78, 52, 0.08);
+  --margin-line: rgba(208, 76, 76, 0.52);
+  --margin-line-active: rgba(208, 58, 58, 0.9);
+  --scrollbar-thumb: rgba(24, 78, 52, 0.19);
+  --scrollbar-thumb-hover: rgba(24, 78, 52, 0.35);
+}
+
+/* ── Warm Sepia (웜 크림 / 종이책) ── */
+[data-paper='sepia'] {
+  --paper-bg: #f8f2e7;
+  --paper-subtle: #efe6d5;
+  --paper-hover: #e5d8c2;
+  --paper-fg: #33291e;
+  --paper-fg-muted: #726352;
+  --paper-border: #d9cbb5;
+  --paper-accent: #7e4a21;
+  --paper-code-bg: #efe5d4;
+  --paper-shadow: rgba(74, 55, 32, 0.09);
+  --margin-line: rgba(196, 74, 68, 0.56);
+  --margin-line-active: rgba(196, 56, 50, 0.92);
+  --scrollbar-thumb: rgba(74, 55, 32, 0.2);
+  --scrollbar-thumb-hover: rgba(74, 55, 32, 0.36);
+}
+
+/* ── Night Slate (야간 다크 패드) ── */
+[data-paper='slate'] {
+  color-scheme: dark;
+  --paper-bg: #181c24;
+  --paper-subtle: #202632;
+  --paper-hover: #293141;
+  --paper-fg: #e5ebf3;
+  --paper-fg-muted: #93a1b5;
+  --paper-border: #313a4b;
+  --paper-accent: #6ea8fe;
+  --paper-code-bg: #202633;
+  --paper-shadow: rgba(0, 0, 0, 0.35);
+  --margin-line: rgba(235, 95, 95, 0.46);
+  --margin-line-active: rgba(245, 108, 108, 0.88);
+  --hl-heading: #8bc1ff;
+  --hl-keyword: #ff7b72;
+  --hl-string: #a5d6ff;
+  --hl-number: #79c0ff;
+  --hl-comment: #8b949e;
+  --hl-title: #d2a8ff;
+  --hl-builtin: #7ee787;
+  --scrollbar-thumb: rgba(229, 235, 243, 0.18);
+  --scrollbar-thumb-hover: rgba(229, 235, 243, 0.34);
+  --window-border: rgba(255, 255, 255, 0.14);
+}

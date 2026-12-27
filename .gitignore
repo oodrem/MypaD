@@ -1,0 +1,25 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Portable data & stray binaries
+MypaDData/
+*.exe
+*.msi
+*.pdb
+
+# Environment & secrets
+.env
+.env.*
+
+# Local planning notes
+SPEC.md
+
+# Editor & OS files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
